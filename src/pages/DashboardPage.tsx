@@ -29,7 +29,7 @@ export function DashboardPage() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const id = createTrip({ name: String(form.get('name')), destination: String(form.get('destination')), startDate: String(form.get('startDate')), endDate: String(form.get('endDate')) })
+    const id = createTrip({ name: String(form.get('name')), destination: String(form.get('destination')), startDate: String(form.get('startDate')), endDate: String(form.get('endDate')), timezone: String(form.get('timezone')), settlementCurrency: String(form.get('settlementCurrency')).toUpperCase(), description: String(form.get('description')) })
     setOpen(false)
     navigate(`/trips/${id}/itinerary`)
   }
@@ -57,6 +57,8 @@ export function DashboardPage() {
           <Field label="旅程名稱"><input name="name" className={inputClass} required maxLength={50} placeholder="例如：北海道雪祭之旅" autoFocus /></Field>
           <Field label="目的地"><input name="destination" className={inputClass} required maxLength={80} placeholder="例如：日本・札幌" /></Field>
           <div className="grid gap-4 sm:grid-cols-2"><Field label="開始日期"><input name="startDate" className={inputClass} type="date" required /></Field><Field label="結束日期"><input name="endDate" className={inputClass} type="date" required /></Field></div>
+          <div className="grid gap-4 sm:grid-cols-2"><Field label="時區"><select name="timezone" className={inputClass} defaultValue="Asia/Taipei"><option value="Asia/Taipei">台北（UTC+8）</option><option value="Asia/Tokyo">東京（UTC+9）</option><option value="Europe/London">倫敦</option><option value="America/New_York">紐約</option></select></Field><Field label="結算幣別"><input name="settlementCurrency" className={`${inputClass} uppercase`} defaultValue="TWD" pattern="[A-Za-z]{3}" maxLength={3} required /></Field></div>
+          <Field label="旅程說明"><textarea name="description" className={`${inputClass} min-h-20 resize-y`} maxLength={500} placeholder="這趟旅行想一起完成什麼？" /></Field>
           <div className="mt-3 flex justify-end gap-3"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>取消</Button><Button type="submit">建立旅程</Button></div>
         </form>
       </Modal>

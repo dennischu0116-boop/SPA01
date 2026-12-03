@@ -24,6 +24,9 @@ export interface Trip {
   destination: string
   startDate: string
   endDate: string
+  timezone: string
+  settlementCurrency: string
+  description: string
   coverTone: 'teal' | 'sky' | 'orange' | 'violet'
   status: TripStatus
   ownerId: string
@@ -40,6 +43,7 @@ export interface ItineraryItem {
   endTime?: string
   title: string
   place: string
+  url?: string
   note?: string
   order: number
   createdBy: string
@@ -59,6 +63,7 @@ export interface Expense {
   tripId: string
   title: string
   category: 'food' | 'transport' | 'stay' | 'ticket' | 'shopping' | 'other'
+  customCategory?: string
   amountMinor: number
   currency: string
   payerId: string

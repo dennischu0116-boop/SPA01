@@ -8,6 +8,7 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  reload as reloadFirebaseUser,
   updateProfile,
 } from 'firebase/auth'
 import { demoUser } from '../data/seed'
@@ -24,6 +25,8 @@ interface AuthContextValue {
   register: (name: string, email: string, password: string) => Promise<void>
   resetPassword: (email: string) => Promise<void>
   updateDisplayName: (name: string) => Promise<void>
+  resendVerification: () => Promise<void>
+  refreshUser: () => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -98,6 +101,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     updateDisplayName: async (name) => {
       if (firebaseAuth?.currentUser) await updateProfile(firebaseAuth.currentUser, { displayName: name })
       setUser((current) => current ? { ...current, displayName: name } : current)
+    },
+    resendVerification: async () => {
+      if (firebaseAuth?.currentUser) await sendEmailVerification(firebaseAuth.currentUser)
+    },
+    refreshUser: async () => {
+      if (!firebaseAuth?.currentUser) return
+      await reloadFirebaseUser(firebaseAuth.currentUser)
+      setUser(mapUser(firebaseAuth.currentUser))
     },
     logout: async () => {
       window.localStorage.removeItem(sessionKey)

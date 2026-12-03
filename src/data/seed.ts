@@ -17,10 +17,10 @@ export function createSeedData(): AppData {
   return {
     trips: [
       {
-        id: 'trip-kyoto', name: '京都慢旅', destination: '日本・京都', startDate: '2027-02-18', endDate: '2027-02-23', coverTone: 'teal', status: 'upcoming', ownerId: 'user-mei', members, createdAt: '2026-10-01T08:00:00Z', updatedAt: '2026-12-02T13:20:00Z',
+        id: 'trip-kyoto', name: '京都慢旅', destination: '日本・京都', startDate: '2027-02-18', endDate: '2027-02-23', timezone: 'Asia/Tokyo', settlementCurrency: 'TWD', description: '慢慢走過京都的冬末，一起收集巷弄裡的小店。', coverTone: 'teal', status: 'upcoming', ownerId: 'user-mei', members, createdAt: '2026-10-01T08:00:00Z', updatedAt: '2026-12-02T13:20:00Z',
       },
       {
-        id: 'trip-hualien', name: '花蓮看海', destination: '台灣・花蓮', startDate: '2026-08-14', endDate: '2026-08-16', coverTone: 'orange', status: 'past', ownerId: 'user-mei', members: members.slice(0, 2), createdAt: '2026-06-20T08:00:00Z', updatedAt: '2026-08-16T13:20:00Z',
+        id: 'trip-hualien', name: '花蓮看海', destination: '台灣・花蓮', startDate: '2026-08-14', endDate: '2026-08-16', timezone: 'Asia/Taipei', settlementCurrency: 'TWD', description: '週末看海小旅行', coverTone: 'orange', status: 'past', ownerId: 'user-mei', members: members.slice(0, 2), createdAt: '2026-06-20T08:00:00Z', updatedAt: '2026-08-16T13:20:00Z',
       },
     ],
     itinerary: [

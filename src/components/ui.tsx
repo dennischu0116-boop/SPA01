@@ -1,5 +1,5 @@
 import { LoaderCircle, X } from 'lucide-react'
-import { useEffect, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 
 export function Logo({ compact = false, inverted = false }: { compact?: boolean; inverted?: boolean }) {
   return (
@@ -34,19 +34,33 @@ export function Button({ variant = 'primary', icon, className = '', children, ..
 }
 
 export function Modal({ title, description, open, onClose, children }: { title: string; description?: string; open: boolean; onClose: () => void; children: ReactNode }) {
+  const titleId = useId()
+  const dialogRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (!open) return
-    const handleKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose()
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+    window.requestAnimationFrame(() => (dialogRef.current?.querySelector<HTMLElement>(focusableSelector) ?? dialogRef.current)?.focus())
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>(focusableSelector)]
+      if (focusable.length === 0) { event.preventDefault(); dialogRef.current.focus(); return }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    return () => { window.removeEventListener('keydown', handleKey); previouslyFocused?.focus() }
   }, [onClose, open])
 
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-slate-950/45 p-0 backdrop-blur-sm sm:place-items-center sm:p-6" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-labelledby="modal-title" className="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-xl sm:rounded-3xl sm:p-7">
+      <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId} className="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl outline-none sm:max-w-xl sm:rounded-3xl sm:p-7">
         <div className="mb-6 flex items-start justify-between gap-4">
-          <div><h2 id="modal-title" className="text-xl font-extrabold text-slate-950">{title}</h2>{description && <p className="mt-1 text-sm text-slate-600">{description}</p>}</div>
+          <div><h2 id={titleId} className="text-xl font-extrabold text-slate-950">{title}</h2>{description && <p className="mt-1 text-sm text-slate-600">{description}</p>}</div>
           <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="關閉視窗"><X className="size-5" /></button>
         </div>
         {children}
