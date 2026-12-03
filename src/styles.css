@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: #fafaf9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { background: #99f6e4; color: #134e4a; }
+
+.soft-grid {
+  background-image: linear-gradient(rgba(15, 118, 110, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 118, 110, .05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.trip-cover-teal { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+.trip-cover-sky { background: linear-gradient(135deg, #0369a1, #38bdf8); }
+.trip-cover-orange { background: linear-gradient(135deg, #c2410c, #fb923c); }
+.trip-cover-violet { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
