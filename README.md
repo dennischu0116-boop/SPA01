@@ -19,6 +19,8 @@ npm run dev
 4. 執行 `npx firebase login` 與 `npx firebase use --add` 選擇專案。
 5. 執行 `npm run build && npx firebase deploy`。
 
+GitHub Actions 自動部署需要在 repository 設定 `FIREBASE_SERVICE_ACCOUNT`（完整 service account JSON）與 `FIREBASE_PROJECT_ID` 兩個 Secrets。尚未設定時，型別、測試與建置仍會執行，部署步驟會清楚標示為略過。
+
 專案已將 `firebase-tools` 安裝為開發依賴，因此不需要全域安裝。CLI 可用 `npx firebase --version` 驗證。
 
 ## Firebase MCP
