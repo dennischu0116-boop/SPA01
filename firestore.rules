@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(data) {
+      return signedIn() && request.auth.uid in data.memberIds;
+    }
+
+    function isOwner(data) {
+      return signedIn() && data.trip.ownerId == request.auth.uid;
+    }
+
+    function validDocument(data) {
+      return data.keys().hasOnly(['trip', 'memberIds', 'itinerary', 'expenses', 'invitations'])
+        && data.trip is map
+        && data.memberIds is list
+        && data.itinerary is list
+        && data.expenses is list
+        && data.invitations is list
+        && data.trip.id is string
+        && data.trip.ownerId is string
+        && data.trip.ownerId in data.memberIds;
+    }
+
+    match /trips/{tripId} {
+      allow get, list: if isMember(resource.data);
+
+      allow create: if signedIn()
+        && validDocument(request.resource.data)
+        && request.resource.data.trip.id == tripId
+        && request.resource.data.trip.ownerId == request.auth.uid;
+
+      // 成員可共編行程與支出；成員、邀請與旅程中繼資料只能由擁有者變更。
+      allow update: if validDocument(request.resource.data) && (
+        isOwner(resource.data)
+        || (isMember(resource.data)
+          && resource.data.diff(request.resource.data).affectedKeys().hasOnly(['itinerary', 'expenses']))
+      );
+
+      allow delete: if isOwner(resource.data);
+    }
+  }
+}
